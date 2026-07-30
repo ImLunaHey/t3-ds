@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070b10">
+    <meta
+      name="description"
+      content="Browse T3 Code threads and write replies from a Nintendo DS or modded 3DS."
+    >
+    <title>T3 Code DS</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="grid" aria-hidden="true"></div>
+    <header class="nav">
+      <a class="brand" href="./" aria-label="T3 Code DS home">
+        <span class="brand-mark">T3</span>
+        <span>CODE DS</span>
+      </a>
+      <a class="source-link" href="https://github.com/imlunahey/t3-ds">View source ↗</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="status-dot"></span> Built for real DS hardware</div>
+          <h1>Your T3 threads.<br><span>Now on two screens.</span></h1>
+          <p class="lede">
+            Browse threads, read recent messages, and send replies from a Nintendo DS or
+            modded 3DS. The client connects directly to T3 Code on your computer.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="./t3code-ds.cia" download>Download CIA</a>
+            <a class="button secondary" href="./t3code-ds.nds" download>Download NDS</a>
+          </div>
+          <div class="facts">
+            <span>No bridge</span>
+            <span>No server on the DS</span>
+            <span>Open source</span>
+          </div>
+        </div>
+
+        <aside class="install-card">
+          <div class="card-heading">
+            <span>FBI REMOTE INSTALL</span>
+            <span class="online">READY</span>
+          </div>
+          <div class="qr-frame">
+            <img src="./t3code-ds-qr.png" alt="QR code for the latest T3 Code DS CIA">
+          </div>
+          <ol>
+            <li>Open FBI on your 3DS</li>
+            <li>Choose <strong>Remote Install</strong></li>
+            <li>Choose <strong>Scan QR Code</strong></li>
+          </ol>
+          <p class="tiny">The QR points directly to the CIA hosted on this page.</p>
+        </aside>
+      </section>
+
+      <section class="screens">
+        <div class="screen-shell">
+          <div class="screen top-screen">
+            <div class="screen-title">T3 CODE DS</div>
+            <div class="rule"></div>
+            <div class="connected">* CONNECTED</div>
+            <div class="label">SERVER</div>
+            <div>http://192.168.1.20:3773</div>
+            <p>Threads and replies run here.<br>The T3 server stays on your computer.</p>
+          </div>
+          <div class="hinge"></div>
+          <div class="screen bottom-screen">
+            <div class="screen-row"><span class="cyan">THREADS</span><span>8 total</span></div>
+            <div class="rule"></div>
+            <div class="selected">&gt;* Clean up the DS interface</div>
+            <div>&nbsp;! Fix authentication flow</div>
+            <div>&nbsp;. Mobile navigation polish</div>
+            <div>&nbsp;. Release checklist</div>
+            <div>&nbsp;. Investigate Wi-Fi timeout</div>
+            <div class="controls"><span>A Open</span><span>X Refresh</span></div>
+          </div>
+        </div>
+
+        <div class="feature-copy">
+          <div class="eyebrow">SMALL CLIENT, REAL WORK</div>
+          <h2>The useful parts of T3 Code, fitted into a DS.</h2>
+          <div class="feature-grid">
+            <article>
+              <span class="number">01</span>
+              <h3>Browse threads</h3>
+              <p>See active threads with running and pending states at a glance.</p>
+            </article>
+            <article>
+              <span class="number">02</span>
+              <h3>Read replies</h3>
+              <p>Follow recent user and assistant messages in a compact two-screen view.</p>
+            </article>
+            <article>
+              <span class="number">03</span>
+              <h3>Write back</h3>
+              <p>Compose and dispatch a reply with the built-in touch keyboard.</p>
+            </article>
+            <article>
+              <span class="number">04</span>
+              <h3>Direct connection</h3>
+              <p>OAuth pairing and orchestration requests go straight to your T3 server.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="setup">
+        <div>
+          <div class="eyebrow">FIRST BOOT</div>
+          <h2>Pair over your trusted LAN.</h2>
+          <p>
+            Enable network access in T3 Code, create a pairing link, then enter the LAN address
+            and one-time token on the console.
+          </p>
+        </div>
+        <pre><code>server=http://192.168.1.20:3773
+pairing_token=YOUR_ONE_TIME_TOKEN</code></pre>
+        <p class="notice">
+          T3 Code DS supports direct HTTP connections only. Keep the server on a private,
+          trusted network and never expose port 3773 to the public internet.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>T3 Code DS · MIT licensed</span>
+      <span>Independent community project · Not affiliated with Nintendo</span>
+    </footer>
+  </body>
+</html>

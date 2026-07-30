@@ -1,0 +1,130 @@
+name: Build and publish
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test and build CIA
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Run host tests
+        run: make test
+
+      - name: Choose installable ROM version
+        shell: bash
+        run: |
+          commit_count="$(git rev-list --count HEAD)"
+          rom_version="$((commit_count + 3))"
+          if ((rom_version > 255)); then
+            rom_version=255
+          fi
+          echo "ROM_VERSION=$rom_version" >> "$GITHUB_ENV"
+
+      - name: Build NDS, DSi SRL, and CIA
+        run: ./tools/build_cia.sh
+
+      - name: Validate package and write checksums
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp t3code-ds.nds t3code-ds.dsi t3code-ds.cia dist/
+          sha256sum dist/t3code-ds.nds dist/t3code-ds.dsi dist/t3code-ds.cia \
+            > dist/checksums.txt
+          docker run --rm -v "$PWD:/work" -w /work devkitpro/devkitarm:latest \
+            sh -lc 'ndstool -i t3code-ds.dsi | grep -E "Game code|Unit code|ROM version|Header CRC|Banner CRC"'
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: t3code-ds
+          path: dist/
+          if-no-files-found: error
+
+  pages:
+    name: Deploy GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check out landing page
+        uses: actions/checkout@v7
+
+      - name: Download packaged client
+        uses: actions/download-artifact@v8
+        with:
+          name: t3code-ds
+          path: dist
+
+      - name: Assemble static site
+        run: |
+          mkdir -p _site
+          cp -R site/. _site/
+          cp dist/t3code-ds.cia dist/t3code-ds.nds dist/checksums.txt _site/
+          touch _site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+  release:
+    name: Publish tagged release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download packaged client
+        uses: actions/download-artifact@v8
+        with:
+          name: t3code-ds
+          path: dist
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            dist/t3code-ds.cia \
+            dist/t3code-ds.nds \
+            dist/t3code-ds.dsi \
+            dist/checksums.txt \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "T3 Code DS $GITHUB_REF_NAME" \
+            --generate-notes
