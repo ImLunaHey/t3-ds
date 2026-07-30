@@ -1,0 +1,13 @@
+build/
+dist/
+_site/
+.DS_Store
+*.elf
+*.map
+*.nds
+*.dsi
+*.cia
+/t3code-ds-qr.png
+/t3code-ds-download-qr.png
+tests/test_protocol
+tests/*.dSYM/
